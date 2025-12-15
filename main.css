@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.stage {
+    position: relative;
+    overflow: hidden;
+    height: 600px;
+    max-width: 1500px;
+    margin: 60px auto;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    background: linear-gradient(#bfe9ff 0%, #8fd1ff 60%);
+    padding-top: 20px;
+}
+
+.road {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 28px;
+    height: 72px;
+    background: linear-gradient(#333, #2a2a2a);
+    border-radius: 8px;
+}
+
+.center-line {
+    position: absolute;
+    top: 50%;
+    left: 4%;
+    right: 4%;
+    height: 6px;
+    margin-top: -3px;
+    background-image: linear-gradient(to right, transparent 0 10px, #ffd 10px 30px, transparent 30px);
+    background-size: 40px 6px;
+    opacity: 0.9;
+}
+
+.car {
+    position: absolute;
+    bottom: 78px;
+    left: -160px;
+    width: 140px;
+    height: 60px;
+    pointer-events: none;
+    animation: drive 11s ease-in-out infinite;
+}
+
+.car-top {
+    position: absolute;
+    left: 24px;
+    top: -18px;
+    width: 80px;
+    height: 36px;
+    background: #ff6b6b;
+    border-radius: 10px 10px 6px 6px;
+    box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.08);
+}
+
+.car-body {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 140px;
+    height: 44px;
+    background: linear-gradient(#ff5252, #e64545);
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+.wheel {
+    position: absolute;
+    bottom: -12px;
+    width: 28px;
+    height: 28px;
+    background: #222;
+    border-radius: 50%;
+    box-shadow: inset -4px -4px 6px rgba(255, 255, 255, 0.05);
+    transform-origin: center center;
+
+}
+
+.wheel-left {
+    left: 18px;
+}
+
+.wheel-right {
+    right: 18px;
+}
+
+@keyframes drive {
+    0% {
+        left: -160px;
+    }
+
+    40% {
+        left: calc(100% - 160px);
+    }
+
+    60% {
+        left: calc(100% - 160px);
+    }
+
+    100% {
+        left: -160px;
+    }
+}
+
+@keyframes wheel-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.wheel {
+    animation: wheel-spin 0s linear infinite;
+}
